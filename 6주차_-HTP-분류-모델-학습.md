@@ -1,0 +1,73 @@
+# HTP 객체 탐지 모델 학습 워크플로우
+## 1. Data Acquisition ( 데이터 확보 )
+ **데이터 소스 : 초기 모델 학습을 위해 오픈소스 스케치 데이터셋을 활용**
+* 활용 데이터셋 : https://www.kaggle.com/datasets/wanghaohan/imagenetsketch   
+## 2. Annotation ( 데이터 라벨링 )
+수집한 이미지 데이터에 `house, tree, person` 클래스를 지정하여 저장
+### 2-1) Roboflow 활용한 라벨링
+1. https://roboflow.com/ 접속 후 프로젝트 생성      
+2. 활용할 이미지 데이터셋  
+3. `house, tree, person` 클래스 생성   
+4. 바운딩 박스 작업 - 박스 그린 후 해당 클래스 지정    
+
+
+<img width="300" height="700" alt="스크린샷 2025-10-13 시간: 15 38 16" src="https://github.com/user-attachments/assets/dc9f7257-aa38-4818-87f9-15b9784c8454" />
+<img width="300" height="700" alt="스크린샷 2025-10-13 오후 3 55 11" src="https://github.com/user-attachments/assets/a75a0d68-adf2-4f03-8f4b-3ecd79a692a3" />
+<img width="300" height="700" alt="스크린샷 2025-10-13 시간: 16 08 41" src="https://github.com/user-attachments/assets/037ad058-0a26-47ad-b1b8-511691691398" />
+
+## 3. Model Training
+### 3-1) 개발 환경 설정 및 라이브러리 설치
+1. https://colab.google/ 접속 및 새 노트 생성       
+2. `!pip install ultralytics` 라이브러리 설치
+### 3-2) 데이터셋 다운로드
+* Roboflow 에서 YOLOv8 포멧으로 복사한 코드 스니펫 활용        
+```python
+# roboflow에서 라벨링한 데이터셋 불러오기
+!pip install roboflow
+
+from roboflow import Roboflow
+rf = Roboflow(api_key="t7p36tfhhCKxcXpMqGmQ")
+project = rf.workspace("yolo-wemb4").project("my-first-project-dhdki")
+version = project.version(2)
+dataset = version.download("yolov8")
+```    
+* data.yaml 경로 확인 및 수정    
+```python
+import yaml
+
+# data.yaml 파일의 실제 경로를 입력하세요.
+yaml_path = 'Your-Dataset-Folder-Name/data.yaml' 
+
+with open(yaml_path, 'r') as f:
+    data = yaml.safe_load(f)
+
+# 'path'를 현재 데이터셋의 절대 경로로 수정합니다.
+data['path'] = '/content/Your-Dataset-Folder-Name'
+
+# (선택) 만약 valid 세트가 없다면, train 세트를 valid로도 사용하도록 지정합니다.
+if 'val' not in data or not data['val']:
+    data['val'] = data['train']
+
+with open(yaml_path, 'w') as f:
+    yaml.dump(data, f)
+```
+### 3-3) YOLOv8 모델 학습
+```python
+from ultralytics import YOLO
+
+# 사전 학습된 YOLOv8 모델 불러오기
+model = YOLO('yolov8n.pt')
+
+# 모델 학습 시작
+results = model.train(
+    data='Your-Dataset-Folder-Name/data.yaml',
+    epochs=100,  # 학습 횟수 (Epoch)는 데이터 양에 따라 조절
+    imgsz=640,
+    name='htp_yolo_model_v1' # 결과가 저장될 폴더명
+)
+```
+<img width="400" height="800" alt="스크린샷 2025-10-13 시간: 18 03 06" src="https://github.com/user-attachments/assets/5dd1991b-6256-476f-97c2-8b207500a7f7" />
+
+
+
+
