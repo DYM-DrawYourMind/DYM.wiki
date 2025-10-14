@@ -69,5 +69,20 @@ results = model.train(
 <img width="400" height="800" alt="스크린샷 2025-10-13 시간: 18 03 06" src="https://github.com/user-attachments/assets/5dd1991b-6256-476f-97c2-8b207500a7f7" />
 
 
+## 4. 테스트 결과
+
+### 집 아이콘
+
+| houseT | houseT2 | houseT3 |
+| :---: | :---: | :---: |
+| ![houseT](https://github.com/user-attachments/assets/e9a352ee-9d27-4679-9f36-99ba1d0e4b13) | ![houseT2](https://github.com/user-attachments/assets/abebdbf1-aaf1-4431-bf95-38ed6b81853d) | ![houseT3](https://github.com/user-attachments/assets/57a0d9b8-0d4c-4031-8c15-f51218df0d8b) |
+
+<br>
+
+### 나무 아이콘
+
+| treeT | treeT2 | treeT3 |
+| :---: | :---: | :---: |
+| ![treeT](https://github.com/user-attachments/assets/475672fc-38f6-45e2-868b-1a58c539b274) | ![treeT2](https://github.com/user-attachments/assets/0667c821-495e-40fb-897c-dd6044a20a75) | ![treeT3](https://github.com/user-attachments/assets/850bc3f4-2d30-4d57-82a3-4f618bde9c13) |
 
 
