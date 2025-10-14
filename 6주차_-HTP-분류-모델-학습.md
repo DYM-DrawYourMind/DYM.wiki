@@ -85,4 +85,15 @@ results = model.train(
 | :---: | :---: | :---: |
 | ![treeT](https://github.com/user-attachments/assets/475672fc-38f6-45e2-868b-1a58c539b274) | ![treeT2](https://github.com/user-attachments/assets/0667c821-495e-40fb-897c-dd6044a20a75) | ![treeT3](https://github.com/user-attachments/assets/850bc3f4-2d30-4d57-82a3-4f618bde9c13) |
 
+## 결과 및 문제점
+
+프로젝트 진행 결과, 다음과 같은 두 가지 주요 문제점을 발견했습니다.
+
+1.  **부정확한 바운딩 박스 (Inaccurate Bounding Box)**
+    - 객체 탐지 시 생성되는 바운딩 박스가 실제 객체의 크기보다 훨씬 크게 설정됩니다.
+    - 이로 인해 객체를 정확하게 포함하지 못하는 문제가 발생합니다.
+
+2.  **클래스 오분류 (Class Misclassification)**
+    - 유사한 두 개의 다른 이미지를 여전히 별개의 클래스로 잘못 인식하는 오류가 남아있습니다.
+
 
